@@ -6,7 +6,7 @@ import TrustSection from '@/components/home/TrustSection';
 import FeaturedListings from '@/components/home/FeaturedListings';
 import HowItWorks from '@/components/home/HowItWorks';
 import CTABanner from '@/components/home/CTABanner';
-import { getFeaturedListings, getBusinessSettings } from '@/lib/queries';
+import { getFeaturedListings, getBusinessSettings, getCategoryCounts } from '@/lib/queries';
 import { createPageMetadata } from '@/lib/seo';
 
 
@@ -25,15 +25,16 @@ export const metadata: Metadata = createPageMetadata({
 });
 
 export default async function HomePage() {
-  const [featuredListings, settings] = await Promise.all([
+  const [featuredListings, settings, categoryCounts] = await Promise.all([
     getFeaturedListings(),
     getBusinessSettings(),
+    getCategoryCounts(),
   ]);
 
   return (
     <>
       <HeroSection heroImage={settings.heroImages?.home} />
-      <CategoryBar />
+      <CategoryBar categoryCounts={categoryCounts} />
       <ServicesSection />
       <FeaturedListings featuredListings={featuredListings as any} />
       <TrustSection />

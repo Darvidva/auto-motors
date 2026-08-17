@@ -160,3 +160,31 @@ export function getRelatedListings(currentId: string, category: string) {
   )();
 }
 
+async function _getCategoryCounts(): Promise<Record<string, number>> {
+  try {
+    const prisma = await getPrisma();
+    const counts = await prisma.listing.groupBy({
+      by: ['category'],
+      where: { published: true },
+      _count: {
+        category: true,
+      },
+    });
+
+    const countMap: Record<string, number> = {};
+    counts.forEach(item => {
+      countMap[item.category] = item._count.category;
+    });
+    return countMap;
+  } catch (error) {
+    logPublicQueryError('getCategoryCounts', error);
+    return {};
+  }
+}
+
+export const getCategoryCounts = unstable_cache(
+  _getCategoryCounts,
+  ['category-counts'],
+  { tags: ['listings'], revalidate: 3600 }
+);
+

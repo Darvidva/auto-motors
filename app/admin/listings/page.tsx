@@ -710,7 +710,7 @@ export default function AdminListingsPage() {
               <ImageUpload
                 images={formData.images}
                 onChange={(images) => setFormData({ ...formData, images })}
-                maxImages={5}
+                maxImages={10}
               />
               {formErrors.images && <p className="text-red-500 text-xs">{formErrors.images}</p>}
             </div>

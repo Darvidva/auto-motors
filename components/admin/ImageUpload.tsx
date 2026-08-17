@@ -10,7 +10,7 @@ interface ImageUploadProps {
   maxImages?: number;
 }
 
-export default function ImageUpload({ images, onChange, maxImages = 5 }: ImageUploadProps) {
+export default function ImageUpload({ images, onChange, maxImages = 10 }: ImageUploadProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
   const [draggedIndex, setDraggedIndex] = useState<number | null>(null);

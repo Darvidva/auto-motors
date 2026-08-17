@@ -22,13 +22,14 @@ const iconMap: Record<Category, React.ComponentType<{ className?: string }>> = {
   Equipment: Package,
 };
 
-export default function CategoryBar() {
+export default function CategoryBar({ categoryCounts = {} }: { categoryCounts?: Record<string, number> }) {
   return (
     <section className="bg-white py-8 sm:py-12 border-b border-brand-border">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex overflow-x-auto gap-4 pb-2 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 sm:gap-6">
           {categories.map((category) => {
             const Icon = iconMap[category.name];
+            const count = categoryCounts[category.name] || 0;
             return (
               <Link
                 key={category.slug}
@@ -43,7 +44,7 @@ export default function CategoryBar() {
                     {category.name}
                   </h3>
                   <p className="text-xs text-brand-mid-grey">
-                    {category.listingCount} {category.listingCount === 1 ? 'listing' : 'listings'}
+                    {count} {count === 1 ? 'listing' : 'listings'}
                   </p>
                 </Card>
               </Link>
