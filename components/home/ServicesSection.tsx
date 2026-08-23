@@ -1,6 +1,6 @@
 'use client';
 
-import { Car, HardHat, Ship, Cog } from 'lucide-react';
+import { Car, HardHat, Ship, Cog, Wrench, Briefcase } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 
 const services = [
@@ -11,18 +11,28 @@ const services = [
   },
   {
     icon: HardHat,
-    title: 'Construction Machinery',
+    title: 'Construction Machinery Sales',
     description: 'Selling of premium construction machinery including excavators, tractors, loaders, bulldozers, and site equipment tailored for heavy-duty work.',
   },
   {
+    icon: Cog,
+    title: 'Machinery Sales',
+    description: 'Sourcing, sales, and supply of industrial, agricultural, and specialized machines to keep your business or project running efficiently.',
+  },
+  {
+    icon: Wrench,
+    title: 'Machinery Rental',
+    description: 'Flexible and reliable machinery rental services to support your short-term and long-term project requirements without the heavy upfront investment.',
+  },
+  {
     icon: Ship,
-    title: 'Shipping Services',
+    title: 'Shipping & Logistics',
     description: 'Safe, reliable shipping and customs clearing logistics. Handling the safe transit and delivery of your vehicles and machines to any destination in Nigeria.',
   },
   {
-    icon: Cog,
-    title: 'Other Machines',
-    description: 'Sourcing, sales, and supply of industrial, agricultural, and specialized machines to keep your business or project running efficiently.',
+    icon: Briefcase,
+    title: 'Equipment Trading',
+    description: 'Comprehensive equipment trading solutions, connecting buyers and sellers with top-tier industrial and commercial equipment.',
   },
 ];
 
@@ -40,7 +50,7 @@ export default function ServicesSection() {
           <div className="w-16 h-0.5 bg-brand-gold mx-auto" />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {services.map((service, index) => {
             const Icon = service.icon;
             return (

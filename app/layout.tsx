@@ -5,20 +5,20 @@ import { absoluteUrl, siteConfig } from '@/lib/seo';
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: 'DX STAR EMPORIUM | Car Sales, Construction Machinery & Shipping in Nigeria',
+    default: 'DX STAR EMPORIUM | Car Sales, Machinery & Logistics in Nigeria',
     template: `%s | ${siteConfig.name}`,
   },
   description:
-    'DX STAR EMPORIUM - Premium car sales, selling of construction machinery, shipping, and other machines in Nigeria. Best prices in Lagos.',
+    'DX STAR EMPORIUM - Premium Car Sales, Construction Machinery Sales, Machinery Sales, Machinery Rental, Shipping & Logistics, and Equipment Trading in Nigeria.',
   applicationName: siteConfig.name,
   keywords: [
     'car sales Nigeria',
-    'construction machinery Lagos',
-    'shipping services Nigeria',
+    'construction machinery sales Lagos',
+    'machinery sales Nigeria',
+    'machinery rental Lagos',
+    'shipping and logistics Nigeria',
+    'equipment trading Lagos',
     'heavy machines Lagos',
-    'other machines for sale',
-    'vehicle dealer Lagos',
-    'heavy equipment Nigeria',
   ],
   icons: {
     icon: '/icon.svg',
@@ -30,9 +30,9 @@ export const metadata: Metadata = {
     type: 'website',
     url: siteConfig.siteUrl,
     siteName: siteConfig.name,
-    title: 'DX STAR EMPORIUM | Car Sales, Construction Machinery & Shipping in Nigeria',
+    title: 'DX STAR EMPORIUM | Car Sales, Machinery & Logistics in Nigeria',
     description:
-      'DX STAR EMPORIUM - Premium car sales, selling of construction machinery, shipping, and other machines in Nigeria. Best prices in Lagos.',
+      'DX STAR EMPORIUM - Premium Car Sales, Construction Machinery Sales, Machinery Sales, Machinery Rental, Shipping & Logistics, and Equipment Trading in Nigeria.',
     locale: siteConfig.locale,
     images: [
       {
@@ -45,9 +45,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'DX STAR EMPORIUM | Car Sales, Construction Machinery & Shipping in Nigeria',
+    title: 'DX STAR EMPORIUM | Car Sales, Machinery & Logistics in Nigeria',
     description:
-      'DX STAR EMPORIUM - Premium car sales, selling of construction machinery, shipping, and other machines in Nigeria. Best prices in Lagos.',
+      'DX STAR EMPORIUM - Premium Car Sales, Construction Machinery Sales, Machinery Sales, Machinery Rental, Shipping & Logistics, and Equipment Trading in Nigeria.',
     images: [absoluteUrl('/images/og-image.jpg')],
   },
   robots: {
