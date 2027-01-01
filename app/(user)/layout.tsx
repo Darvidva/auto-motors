@@ -1,5 +1,6 @@
 import Navbar from '@/components/shared/Navbar';
 import Footer from '@/components/shared/Footer';
+import NewYearCelebration from '@/components/shared/NewYearCelebration';
 
 export default function UserLayout({
   children,
@@ -11,6 +12,7 @@ export default function UserLayout({
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />
+      <NewYearCelebration />
     </div>
   );
 }

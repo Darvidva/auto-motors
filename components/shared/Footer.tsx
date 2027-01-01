@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { Phone, Mail, MapPin, Facebook, Instagram, Linkedin } from 'lucide-react';
 import { getBusinessSettings } from '@/lib/queries';
 
-const CURRENT_YEAR = 2026;
+const CURRENT_YEAR = 2027;
 
 const footerLinks = [
   { name: 'Home', href: '/' },
@@ -42,9 +42,9 @@ export default async function Footer() {
           {/* Brand Column */}
           <div className="space-y-4">
             <div className="relative flex items-center h-16 w-48 lg:h-28 lg:w-80">
-              <Image 
-                src="/logo.png" 
-                alt="DX STAR EMPORIUM" 
+              <Image
+                src="/logo.png"
+                alt="DX STAR EMPORIUM"
                 fill
                 sizes="256px"
                 className="object-contain object-left"
