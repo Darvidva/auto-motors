@@ -3,11 +3,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import confetti, { type CreateTypes } from 'canvas-confetti';
 import { Sparkles, X } from 'lucide-react';
-
-// Flip to false (or wait past FESTIVE_END_DATE) to hide the seasonal design
-const FESTIVE_ENABLED = true;
-const SEASON_YEAR = 2027;
-const FESTIVE_END_DATE = new Date('2027-01-16T00:00:00+01:00');
+import {
+  FESTIVE_CELEBRATE_EVENT,
+  SEASON_YEAR,
+  isFestiveSeasonActive,
+} from '@/lib/festive';
 
 const CONFETTI_COLORS = ['#B8860B', '#D4A418', '#F5E6B3', '#FFFDF5', '#E5C158'];
 const SESSION_BURST_KEY = `dx-new-year-burst-${SEASON_YEAR}`;
@@ -22,8 +22,7 @@ export default function NewYearCelebration() {
   const [visible, setVisible] = useState(false);
   const [isCelebrating, setIsCelebrating] = useState(false);
 
-  const isSeasonActive =
-    FESTIVE_ENABLED && (typeof window === 'undefined' || Date.now() < FESTIVE_END_DATE.getTime());
+  const isSeasonActive = mounted && isFestiveSeasonActive();
 
   const clearScheduled = useCallback(() => {
     timeoutsRef.current.forEach((id) => window.clearTimeout(id));
@@ -123,7 +122,14 @@ export default function NewYearCelebration() {
       timeoutsRef.current.push(burstTimer);
     }
 
+    const handleCelebrateEvent = () => {
+      setVisible(true);
+      launchConfetti();
+    };
+    window.addEventListener(FESTIVE_CELEBRATE_EVENT, handleCelebrateEvent);
+
     return () => {
+      window.removeEventListener(FESTIVE_CELEBRATE_EVENT, handleCelebrateEvent);
       clearScheduled();
       confettiRef.current?.reset();
     };

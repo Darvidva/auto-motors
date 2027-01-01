@@ -4,8 +4,14 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Menu, Phone } from 'lucide-react';
+import { Menu, Phone, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { SantaHat } from '@/components/shared/FestiveLogoAccent';
+import {
+  FESTIVE_CELEBRATE_EVENT,
+  SEASON_YEAR,
+  isFestiveSeasonActive,
+} from '@/lib/festive';
 import {
   Sheet,
   SheetContent,
@@ -24,7 +30,16 @@ const navLinks = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [showFestive, setShowFestive] = useState(false);
   const pathname = usePathname();
+
+  useEffect(() => {
+    setShowFestive(isFestiveSeasonActive());
+  }, []);
+
+  const triggerCelebration = () => {
+    window.dispatchEvent(new CustomEvent(FESTIVE_CELEBRATE_EVENT));
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -49,16 +64,19 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="relative flex items-center h-14 w-40 md:h-24 md:w-72">
-              <Image
-                src="/logo.png"
-                alt="DX STAR EMPORIUM"
-                fill
-                sizes="230px"
-                className="object-contain object-left"
-                priority
-              />
-            </div>
+              <div className="relative h-14 aspect-[433/276] md:h-[64px] flex-shrink-0">
+                <Image
+                  src="/logo.png"
+                  alt="DX STAR EMPORIUM"
+                  fill
+                  sizes="(max-width: 768px) 90px, 110px"
+                  className="object-contain"
+                  priority
+                />
+                {showFestive && (
+                <SantaHat className="pointer-events-none absolute left-[78%] top-[30.5%] z-10 w-[30%] -translate-x-[44%] -translate-y-[74%] rotate-[10deg] drop-shadow-sm" />
+                )}
+              </div>
           </Link>
 
           {/* Desktop Nav Links */}
@@ -83,7 +101,18 @@ export default function Navbar() {
           </div>
 
           {/* Desktop CTA */}
-          <div className="hidden md:flex items-center gap-4">
+          <div className="hidden md:flex items-center gap-3">
+            {showFestive && (
+              <button
+                type="button"
+                onClick={triggerCelebration}
+                title={`Happy New Year ${SEASON_YEAR} — tap to celebrate!`}
+                className="hidden lg:inline-flex items-center gap-1.5 rounded-full border border-brand-gold/40 bg-brand-gold/10 px-3 py-1.5 text-xs font-medium text-brand-gold-dark transition-colors hover:bg-brand-gold hover:text-white"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Happy {SEASON_YEAR}</span>
+              </button>
+            )}
             <Button
               asChild
               className="bg-brand-gold text-white hover:bg-brand-gold-dark rounded-md"
@@ -113,15 +142,18 @@ export default function Navbar() {
               </SheetHeader>
               <div className="flex flex-col h-full pt-8">
                 {/* Mobile Logo */}
-                <div className="relative flex items-center h-16 w-48 mb-8">
+                <div className="relative h-16 aspect-[433/276] mb-8 flex-shrink-0">
                   <Image
                     src="/logo.png"
                     alt="DX STAR EMPORIUM"
                     fill
-                    sizes="224px"
-                    className="object-contain object-left"
+                    sizes="104px"
+                    className="object-contain"
                     priority
                   />
+                  {showFestive && (
+                    <SantaHat className="pointer-events-none absolute left-[78%] top-[30.5%] z-10 w-[30%] -translate-x-[44%] -translate-y-[74%] rotate-[10deg] drop-shadow-sm" />
+                  )}
                 </div>
                 <div className="flex flex-col gap-1">
                   {navLinks.map((link, index) => (
