@@ -95,6 +95,14 @@ const config: Config = {
           '0%, 100%': { transform: 'scaleY(0.4)', opacity: '0.4' },
           '50%': { transform: 'scaleY(1)', opacity: '1' },
         },
+        'twinkle': {
+          '0%, 100%': { opacity: '1', transform: 'scale(1)' },
+          '50%': { opacity: '0.4', transform: 'scale(0.82)' },
+        },
+        'hat-sway': {
+          '0%, 100%': { transform: 'translate(-40%, -70%) rotate(8deg)' },
+          '50%': { transform: 'translate(-40%, -73%) rotate(15deg)' },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
@@ -103,6 +111,8 @@ const config: Config = {
         'fade-up': 'fade-up 0.4s ease-out forwards',
         'ken-burns': 'ken-burns 8s ease-in-out infinite alternate',
         'bar-pulse': 'bar-pulse 0.8s ease-in-out infinite',
+        twinkle: 'twinkle 1.8s ease-in-out infinite',
+        'hat-sway': 'hat-sway 3.2s ease-in-out infinite',
       },
     },
   },

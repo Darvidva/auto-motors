@@ -9,9 +9,9 @@ import {
   isFestiveSeasonActive,
 } from '@/lib/festive';
 
-const CONFETTI_COLORS = ['#B8860B', '#D4A418', '#F5E6B3', '#FFFDF5', '#E5C158'];
-const SESSION_BURST_KEY = `dx-new-year-burst-${SEASON_YEAR}`;
-const SESSION_DISMISS_KEY = `dx-new-year-dismissed-${SEASON_YEAR}`;
+const CONFETTI_COLORS = ['#FFD700', '#DC2626', '#D4A418', '#FFFFFF', '#F59E0B', '#22C55E'];
+const SESSION_BURST_KEY = `dx-new-year-burst-${SEASON_YEAR}-v2`;
+const SESSION_DISMISS_KEY = `dx-new-year-dismissed-${SEASON_YEAR}-v2`;
 
 export default function NewYearCelebration() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -36,49 +36,78 @@ export default function NewYearCelebration() {
     setIsCelebrating(true);
     clearScheduled();
 
-    // Gentle, celebratory gold burst from both sides of the viewport
-    const fireSide = (angle: number, originX: number, count: number) => {
+    // Bold, flashy multi-wave New Year fireworks burst
+    const fireSide = (angle: number, originX: number, originY: number, count: number) => {
       instance({
         particleCount: count,
         angle,
-        spread: 58,
-        startVelocity: 42,
-        gravity: 0.9,
-        ticks: 220,
-        scalar: 0.95,
-        origin: { x: originX, y: 0.65 },
+        spread: 70,
+        startVelocity: 52,
+        gravity: 0.85,
+        ticks: 260,
+        scalar: 1.15,
+        shapes: ['star', 'circle', 'square'],
+        origin: { x: originX, y: originY },
         colors: CONFETTI_COLORS,
         disableForReducedMotion: true,
       });
     };
 
-    fireSide(60, 0.02, 28);
-    fireSide(120, 0.98, 28);
+    fireSide(60, 0.02, 0.65, 55);
+    fireSide(120, 0.98, 0.65, 55);
 
     const t1 = window.setTimeout(() => {
-      fireSide(65, 0.08, 18);
-      fireSide(115, 0.92, 18);
-    }, 280);
+      fireSide(68, 0.12, 0.5, 45);
+      fireSide(112, 0.88, 0.5, 45);
+    }, 300);
 
     const t2 = window.setTimeout(() => {
       instance({
-        particleCount: 22,
-        spread: 85,
-        startVelocity: 28,
-        gravity: 0.85,
-        ticks: 200,
-        scalar: 0.85,
-        origin: { x: 0.5, y: 0.35 },
+        particleCount: 65,
+        spread: 110,
+        startVelocity: 38,
+        gravity: 0.8,
+        ticks: 250,
+        scalar: 1.2,
+        shapes: ['star', 'circle'],
+        origin: { x: 0.5, y: 0.32 },
         colors: CONFETTI_COLORS,
         disableForReducedMotion: true,
       });
-    }, 520);
+    }, 620);
 
     const t3 = window.setTimeout(() => {
-      setIsCelebrating(false);
-    }, 1200);
+      instance({
+        particleCount: 40,
+        spread: 95,
+        startVelocity: 32,
+        gravity: 0.78,
+        ticks: 240,
+        scalar: 1.1,
+        shapes: ['star'],
+        origin: { x: 0.3, y: 0.25 },
+        colors: CONFETTI_COLORS,
+        disableForReducedMotion: true,
+      });
+      instance({
+        particleCount: 40,
+        spread: 95,
+        startVelocity: 32,
+        gravity: 0.78,
+        ticks: 240,
+        scalar: 1.1,
+        shapes: ['star'],
+        origin: { x: 0.7, y: 0.25 },
+        colors: CONFETTI_COLORS,
+        disableForReducedMotion: true,
+      });
+    }, 950);
 
-    timeoutsRef.current.push(t1, t2, t3);
+    const t4 = window.setTimeout(() => {
+      setIsCelebrating(false);
+    }, 1600);
+
+    timeoutsRef.current.push(t1, t2, t3, t4);
   }, [clearScheduled]);
 
   useEffect(() => {
@@ -191,10 +220,10 @@ export default function NewYearCelebration() {
                   type="button"
                   onClick={launchConfetti}
                   disabled={isCelebrating}
-                  className="mt-3 inline-flex items-center gap-1.5 rounded-md border border-brand-gold/50 bg-brand-gold/15 px-3 py-1.5 text-xs font-medium text-brand-gold-light transition-colors hover:bg-brand-gold hover:text-white disabled:opacity-60"
+                  className="mt-3 inline-flex items-center gap-1.5 rounded-md bg-gradient-to-r from-[#C0392B] via-[#D4A418] to-[#B8860B] px-3.5 py-1.5 text-xs font-semibold text-white shadow-md shadow-brand-gold/25 transition-transform hover:scale-105 disabled:opacity-70"
                 >
                   <Sparkles className="h-3.5 w-3.5" />
-                  {isCelebrating ? 'Celebrating...' : 'Celebrate Again'}
+                  {isCelebrating ? 'Celebrating...' : 'Pop Fireworks!'}
                 </button>
               </div>
             </div>

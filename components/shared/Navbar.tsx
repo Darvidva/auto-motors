@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Menu, Phone, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { SantaHat } from '@/components/shared/FestiveLogoAccent';
+import { SantaHat, FestiveLights } from '@/components/shared/FestiveLogoAccent';
 import {
   FESTIVE_CELEBRATE_EVENT,
   SEASON_YEAR,
@@ -60,23 +60,24 @@ export default function Navbar() {
           : 'bg-transparent'
       )}
     >
+      {showFestive && <FestiveLights />}
       <nav className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 group">
-              <div className="relative h-14 aspect-[433/276] md:h-[64px] flex-shrink-0">
-                <Image
-                  src="/logo.png"
-                  alt="DX STAR EMPORIUM"
-                  fill
-                  sizes="(max-width: 768px) 90px, 110px"
-                  className="object-contain"
-                  priority
-                />
-                {showFestive && (
-                <SantaHat className="pointer-events-none absolute left-[78%] top-[30.5%] z-10 w-[30%] -translate-x-[44%] -translate-y-[74%] rotate-[10deg] drop-shadow-sm" />
-                )}
-              </div>
+            <div className="relative h-14 aspect-[433/276] md:h-[70px] flex-shrink-0">
+              <Image
+                src="/logo.png"
+                alt="DX STAR EMPORIUM"
+                fill
+                sizes="(max-width: 768px) 96px, 120px"
+                className="object-contain"
+                priority
+              />
+              {showFestive && (
+                <SantaHat className="pointer-events-none absolute left-[76%] top-[31.5%] z-10 w-[46%] animate-hat-sway drop-shadow-md" />
+              )}
+            </div>
           </Link>
 
           {/* Desktop Nav Links */}
@@ -106,11 +107,11 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={triggerCelebration}
-                title={`Happy New Year ${SEASON_YEAR} — tap to celebrate!`}
-                className="hidden lg:inline-flex items-center gap-1.5 rounded-full border border-brand-gold/40 bg-brand-gold/10 px-3 py-1.5 text-xs font-medium text-brand-gold-dark transition-colors hover:bg-brand-gold hover:text-white"
+                title={`Happy New Year ${SEASON_YEAR} — tap for fireworks!`}
+                className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#C0392B] via-[#D4A418] to-[#B8860B] px-3.5 py-1.5 text-xs font-semibold text-white shadow-md shadow-brand-gold/30 transition-transform duration-200 hover:scale-105 shimmer-effect overflow-hidden"
               >
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Happy {SEASON_YEAR}</span>
+                <Sparkles className="w-3.5 h-3.5 animate-pulse" />
+                <span>Happy {SEASON_YEAR}!</span>
               </button>
             )}
             <Button
@@ -152,7 +153,7 @@ export default function Navbar() {
                     priority
                   />
                   {showFestive && (
-                    <SantaHat className="pointer-events-none absolute left-[78%] top-[30.5%] z-10 w-[30%] -translate-x-[44%] -translate-y-[74%] rotate-[10deg] drop-shadow-sm" />
+                    <SantaHat className="pointer-events-none absolute left-[76%] top-[31.5%] z-10 w-[46%] animate-hat-sway drop-shadow-md" />
                   )}
                 </div>
                 <div className="flex flex-col gap-1">
